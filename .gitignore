@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Databases & runtime artifacts
+*.db
+*.sqlite3
+eduflow.db
+data/reports/
+mlruns/
+logs/
+
+# Data (never commit raw or derived OULAD data)
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
+data/interim/
+*.parquet
+*.zip
+
+# ML artifacts
+ml/models/*.joblib
+ml/models/*.json
+ml/models/embedding*.joblib
+!ml/models/.gitkeep
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+frontend/.env.local
+
+# Playwright
+test-results/
+playwright-report/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

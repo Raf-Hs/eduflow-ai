@@ -1,0 +1,37 @@
+[project]
+name = "eduflow-ai"
+version = "1.0.0"
+description = "Agentic AI platform for academic operations and student success"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend", "ml", "pipelines", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = true
+no_implicit_optional = true
+exclude = ["frontend/", "data/", "mlruns/"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend", "."]
+addopts = "-q"
+markers = [
+    "data: requires processed OULAD data (data/gold)",
+    "ml: requires a trained model artifact",
+    "integration: end-to-end integration test",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

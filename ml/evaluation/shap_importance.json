@@ -1,0 +1,82 @@
+[
+  {
+    "feature": "days_since_last_activity",
+    "mean_abs_shap": 0.6302902102470398
+  },
+  {
+    "feature": "early_assessments_submitted",
+    "mean_abs_shap": 0.23825737833976746
+  },
+  {
+    "feature": "submission_ratio",
+    "mean_abs_shap": 0.2192329615354538
+  },
+  {
+    "feature": "clicks_trend_ratio",
+    "mean_abs_shap": 0.20154231786727905
+  },
+  {
+    "feature": "studied_credits",
+    "mean_abs_shap": 0.18637120723724365
+  },
+  {
+    "feature": "assessments_due_by_cutoff",
+    "mean_abs_shap": 0.16413699090480804
+  },
+  {
+    "feature": "early_mean_score",
+    "mean_abs_shap": 0.14230476319789886
+  },
+  {
+    "feature": "registration_lead_days",
+    "mean_abs_shap": 0.10337517410516739
+  },
+  {
+    "feature": "early_weighted_score",
+    "mean_abs_shap": 0.0947369858622551
+  },
+  {
+    "feature": "num_of_prev_attempts",
+    "mean_abs_shap": 0.08308350294828415
+  },
+  {
+    "feature": "early_clicks_total",
+    "mean_abs_shap": 0.08001060038805008
+  },
+  {
+    "feature": "first_activity_day",
+    "mean_abs_shap": 0.07833686470985413
+  },
+  {
+    "feature": "early_active_days",
+    "mean_abs_shap": 0.07780201733112335
+  },
+  {
+    "feature": "module_presentation_length_x",
+    "mean_abs_shap": 0.07580895721912384
+  },
+  {
+    "feature": "early_mean_days_before_due",
+    "mean_abs_shap": 0.07542040199041367
+  },
+  {
+    "feature": "last_activity_day",
+    "mean_abs_shap": 0.07468076795339584
+  },
+  {
+    "feature": "activity_type_entropy",
+    "mean_abs_shap": 0.07307817786931992
+  },
+  {
+    "feature": "last_score",
+    "mean_abs_shap": 0.05886058509349823
+  },
+  {
+    "feature": "early_clicks_last_30",
+    "mean_abs_shap": 0.05025601387023926
+  },
+  {
+    "feature": "early_std_score",
+    "mean_abs_shap": 0.04959769546985626
+  }
+]
