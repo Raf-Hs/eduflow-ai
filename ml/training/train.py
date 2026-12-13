@@ -15,11 +15,11 @@ Run: python -m ml.training.train [--no-mlflow]
 from __future__ import annotations
 
 import argparse
-from datetime import UTC, datetime
 import hashlib
 import json
-from pathlib import Path
 import platform
+from datetime import UTC, datetime
+from pathlib import Path
 
 import joblib
 import matplotlib
@@ -29,6 +29,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import shap  # noqa: E402
+from pipelines.paths import GOLD_DIR, REPO_ROOT  # noqa: E402
 from sklearn.calibration import CalibratedClassifierCV  # noqa: E402
 from sklearn.ensemble import RandomForestClassifier  # noqa: E402
 from sklearn.impute import SimpleImputer  # noqa: E402
@@ -45,7 +46,6 @@ from ml.evaluation.metrics import (  # noqa: E402
     subgroup_report,
 )
 from ml.features.build_features import feature_columns_from  # noqa: E402
-from pipelines.paths import GOLD_DIR, REPO_ROOT  # noqa: E402
 
 MODEL_DIR = REPO_ROOT / "ml" / "models"
 EVAL_DIR = REPO_ROOT / "ml" / "evaluation"

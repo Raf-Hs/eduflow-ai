@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from pathlib import Path
 import shutil
 import tempfile
 import urllib.request
 import zipfile
+from pathlib import Path
 
 from pipelines.paths import OULAD_SOURCE_URL, OULAD_TABLES, RAW_DIR
 

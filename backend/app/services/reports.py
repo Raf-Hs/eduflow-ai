@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import csv
-from datetime import UTC, datetime
 import io
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 

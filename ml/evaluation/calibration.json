@@ -1,44 +1,62 @@
 [
   {
+    "bin": "(-0.001, 0.1]",
+    "count": 4054,
+    "mean_predicted": 0.0571,
+    "observed_rate": 0.0812
+  },
+  {
     "bin": "(0.1, 0.2]",
-    "count": 5198,
-    "mean_predicted": 0.1573,
-    "observed_rate": 0.1164
+    "count": 2470,
+    "mean_predicted": 0.1412,
+    "observed_rate": 0.1789
   },
   {
     "bin": "(0.2, 0.3]",
-    "count": 2520,
-    "mean_predicted": 0.2347,
-    "observed_rate": 0.2179
+    "count": 1106,
+    "mean_predicted": 0.2455,
+    "observed_rate": 0.2957
   },
   {
     "bin": "(0.3, 0.4]",
-    "count": 830,
-    "mean_predicted": 0.3445,
-    "observed_rate": 0.4265
+    "count": 628,
+    "mean_predicted": 0.3459,
+    "observed_rate": 0.4124
   },
   {
     "bin": "(0.4, 0.5]",
-    "count": 539,
-    "mean_predicted": 0.4465,
-    "observed_rate": 0.6419
+    "count": 470,
+    "mean_predicted": 0.4462,
+    "observed_rate": 0.5149
   },
   {
     "bin": "(0.5, 0.6]",
-    "count": 525,
-    "mean_predicted": 0.5525,
-    "observed_rate": 0.7981
+    "count": 350,
+    "mean_predicted": 0.5522,
+    "observed_rate": 0.7114
   },
   {
     "bin": "(0.6, 0.7]",
-    "count": 731,
-    "mean_predicted": 0.6582,
-    "observed_rate": 0.9001
+    "count": 368,
+    "mean_predicted": 0.6526,
+    "observed_rate": 0.7772
   },
   {
     "bin": "(0.7, 0.8]",
-    "count": 917,
-    "mean_predicted": 0.7269,
-    "observed_rate": 0.976
+    "count": 439,
+    "mean_predicted": 0.7487,
+    "observed_rate": 0.8497
+  },
+  {
+    "bin": "(0.8, 0.9]",
+    "count": 620,
+    "mean_predicted": 0.8563,
+    "observed_rate": 0.9387
+  },
+  {
+    "bin": "(0.9, 1.0]",
+    "count": 755,
+    "mean_predicted": 0.9385,
+    "observed_rate": 0.9762
   }
 ]

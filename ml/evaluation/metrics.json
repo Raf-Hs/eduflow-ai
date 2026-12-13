@@ -2,20 +2,20 @@
   "holdout": {
     "n": 11260,
     "positive_rate": 0.3398,
-    "roc_auc": 0.8586,
-    "pr_auc": 0.8176,
-    "precision": 0.8272,
-    "recall": 0.6317,
-    "f1": 0.7164,
-    "brier": 0.143,
+    "roc_auc": 0.871,
+    "pr_auc": 0.8251,
+    "precision": 0.8035,
+    "recall": 0.6626,
+    "f1": 0.7263,
+    "brier": 0.1278,
     "threshold": 0.36999999999999994,
-    "true_negatives": 6929,
-    "false_positives": 505,
-    "false_negatives": 1409,
-    "true_positives": 2417,
-    "pr_auc_at_0_5": 0.8176,
+    "true_negatives": 6814,
+    "false_positives": 620,
+    "false_negatives": 1291,
+    "true_positives": 2535,
+    "pr_auc_at_0_5": 0.8251,
     "brier_uncalibrated": 0.1278,
-    "brier_calibrated": 0.143
+    "brier_served": 0.1278
   },
   "comparison": [
     {
@@ -65,9 +65,9 @@
     }
   ],
   "confusion_matrix": {
-    "tn": 6929,
-    "fp": 505,
-    "fn": 1409,
-    "tp": 2417
+    "tn": 6814,
+    "fp": 620,
+    "fn": 1291,
+    "tp": 2535
   }
 }

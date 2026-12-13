@@ -7,8 +7,8 @@ kept only for retrospective analytics and are explicitly labelled
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
 import json
+from datetime import UTC, datetime
 
 import numpy as np
 import pandas as pd
@@ -333,7 +333,6 @@ def _course_performance(profile: pd.DataFrame) -> pd.DataFrame:
         table.groupby("code_module", observed=True)
         .agg(
             presentations=("code_presentation", "nunique"),
-            enrollments=("enrollments", "sum"),
             module_withdrawal_rate=("withdrawal_rate", "mean"),
         )
         .reset_index()

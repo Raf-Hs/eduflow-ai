@@ -8,7 +8,6 @@ returns a clear 503 rather than fabricated numbers.
 from __future__ import annotations
 
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -189,7 +188,6 @@ class DataCatalog:
         enrollments = self.student_enrollments(student_id)
         if not enrollments:
             return None
-        profile = self.profile[self.profile["id_student"] == student_id]
         performance = load_gold("student_performance")
         perf = performance[performance["id_student"] == student_id]
         engagement = load_gold("engagement_metrics")

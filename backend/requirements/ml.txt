@@ -1,0 +1,11 @@
+# Data engineering and machine learning
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+# Pinned: scikit-learn 1.5.2 is the version validated in this project's environment.
+scikit-learn==1.5.2
+xgboost==3.4.1
+shap==0.54.1
+mlflow==3.18.1
+joblib==1.6.0
+matplotlib==3.11.2

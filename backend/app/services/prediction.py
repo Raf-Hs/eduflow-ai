@@ -8,15 +8,15 @@ joined by enrollment id; if missing, the model probability is still returned.
 
 from __future__ import annotations
 
-from functools import lru_cache
 import json
+from functools import lru_cache
 from typing import Any
 
 import joblib
 import pandas as pd
 
 from app.core.config import settings
-from app.core.serialization import records, scalar
+from app.core.serialization import records
 
 
 class ModelUnavailable(RuntimeError):

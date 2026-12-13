@@ -148,11 +148,11 @@ Current holdout results (see `ml/evaluation/metrics.json`):
 
 | Metric | Value |
 |---|---|
-| ROC-AUC | 0.859 |
-| PR-AUC | 0.818 |
-| F1 (tuned threshold) | 0.716 |
-| Precision | 0.827 |
-| Recall | 0.632 |
+| ROC-AUC | 0.871 |
+| PR-AUC | 0.825 |
+| F1 (tuned threshold) | 0.726 |
+| Precision | 0.804 |
+| Recall | 0.663 |
 
 Methodology and limitations: [docs/ml/methodology.md](docs/ml/methodology.md).
 
@@ -169,6 +169,25 @@ Methodology and limitations: [docs/ml/methodology.md](docs/ml/methodology.md).
 
 Human approval is required before any external communication. Agents never
 penalize or exclude students.
+
+## Screenshots
+
+Captured from the running application with real OULAD-derived data.
+
+| Dashboard | Students |
+|---|---|
+| ![Dashboard](docs/screenshots/02-dashboard.png) | ![Students](docs/screenshots/03-students.png) |
+
+| Student Success | Analytics |
+|---|---|
+| ![Support cases](docs/screenshots/05-student-success.png) | ![Analytics](docs/screenshots/06-analytics.png) |
+
+| AI Assistant | Reports |
+|---|---|
+| ![Assistant](docs/screenshots/07-assistant.png) | ![Reports](docs/screenshots/08-reports.png) |
+
+Also available: [login](docs/screenshots/01-login.png) and
+[student profile](docs/screenshots/04-student-profile.png).
 
 ## API
 
@@ -197,11 +216,21 @@ POST /reports/generate
 ## Testing
 
 ```bash
-pytest                      # backend + ML + data tests
+# Backend, ML, data and integration tests (63 tests)
+pytest
+
+# Static analysis
 ruff check .
 mypy backend/app
+
+# Frontend unit tests (7 tests) and production build
 cd frontend && npm run test && npm run build
 ```
+
+End-to-end Playwright specs live in `frontend/e2e` and run against the live
+stack (`npm run test:e2e`). CI runs lint, types, tests, the frontend build,
+compose validation and dependency audits; the full data + ML integration job is
+triggered manually from GitHub Actions.
 
 ## Responsible AI
 

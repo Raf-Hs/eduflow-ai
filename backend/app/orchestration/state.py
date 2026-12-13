@@ -7,10 +7,12 @@ from typing import Any, TypedDict
 
 class AgentState(TypedDict, total=False):
     request: str
+    mode: str
     intent: str
     student_id: int | None
     module: str | None
     presentation: str | None
+    forced_agents: list[str]
     route: list[str]
     current_agent: str
     completed_agents: list[str]

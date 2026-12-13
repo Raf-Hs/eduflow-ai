@@ -7,16 +7,14 @@ the silver layer.
 
 from __future__ import annotations
 
-from datetime import datetime, UTC
-import hashlib
 import json
-from pathlib import Path
+from datetime import UTC, datetime
 
 import pandas as pd
+from scripts.download_oulad import download_oulad, oulad_csv_dir, sha256
 
 from pipelines.paths import BRONZE_DIR, OULAD_TABLES
 from pipelines.validation import QualityReport, check_required_columns, write_report
-from scripts.download_oulad import download_oulad, oulad_csv_dir, sha256
 
 EXPECTED_COLUMNS: dict[str, list[str]] = {
     "courses": ["code_module", "code_presentation", "module_presentation_length"],

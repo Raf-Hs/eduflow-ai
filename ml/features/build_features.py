@@ -14,7 +14,6 @@ import json
 
 import numpy as np
 import pandas as pd
-
 from pipelines.paths import GOLD_DIR, SILVER_DIR
 
 KEY = ["code_module", "code_presentation", "id_student"]

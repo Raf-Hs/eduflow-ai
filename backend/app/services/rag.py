@@ -17,8 +17,8 @@ vectors are JSON and cosine similarity is computed in NumPy.
 
 from __future__ import annotations
 
-from functools import lru_cache
 import hashlib
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 

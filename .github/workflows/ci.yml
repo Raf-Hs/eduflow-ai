@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-quality:
+    name: Backend · lint, types, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements/*.txt
+      - name: Install dependencies
+        run: pip install -r backend/requirements/dev.txt
+      - name: Ruff
+        run: ruff check .
+      - name: MyPy
+        run: mypy backend/app
+      - name: Pytest (unit)
+        run: pytest -m "not integration"
+
+  frontend-quality:
+    name: Frontend · types, tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm run test
+      - name: Production build
+        run: npm run build
+
+  docker-config:
+    name: Docker · compose validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
+
+  security-audit:
+    name: Security · dependency audit
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: pip-audit
+        run: |
+          pip install pip-audit
+          pip-audit -r backend/requirements/base.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: npm audit
+        run: cd frontend && npm audit --audit-level=high
+
+  data-ml-pipeline:
+    name: Data + ML integration (manual)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements/*.txt
+      - name: Install dependencies
+        run: pip install -r backend/requirements/dev.txt
+      - name: Cache raw OULAD download
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: oulad-raw-v1
+      - name: Build Bronze, Silver and Gold
+        run: python -m pipelines.run_pipeline
+      - name: Build early-warning features
+        run: python -m ml.features.build_features
+      - name: Train and evaluate the risk model
+        run: python -m ml.training.train --no-mlflow
+      - name: Full test suite (data + ML + integration)
+        run: pytest

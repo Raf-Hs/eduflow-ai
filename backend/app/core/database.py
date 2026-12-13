@@ -5,8 +5,8 @@ SQLite for zero-setup local development and tests. The ORM layer is written so
 the same models work on both.
 """
 
-from collections.abc import Generator
 import json
+from collections.abc import Generator
 from typing import Any
 
 from sqlalchemy import Text, TypeDecorator, create_engine, event
@@ -14,10 +14,11 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.core.config import settings
 
+Vector: Any
 try:  # pgvector is only meaningful on PostgreSQL
     from pgvector.sqlalchemy import Vector
 except Exception:  # pragma: no cover - optional dependency
-    Vector = None  # type: ignore[assignment]
+    Vector = None
 
 
 class Base(DeclarativeBase):
