@@ -88,12 +88,15 @@ python -m pipelines.run_pipeline
 python -m ml.features.build_features
 python -m ml.training.train
 
-# 4. Backend
+# 4. Knowledge base for the RAG assistant
+python scripts/ingest_knowledge.py --rebuild
+
+# 5. Backend
 cp .env.example .env
 uvicorn app.main:app --app-dir backend --reload --port 8000
 # API docs: http://localhost:8000/docs
 
-# 5. Frontend
+# 6. Frontend
 cd frontend && npm install && npm run dev
 # http://localhost:3000
 ```
@@ -113,8 +116,11 @@ Demo accounts (synthetic, local only):
 docker compose up --build
 ```
 
-PostgreSQL with pgvector, Redis, the API and the frontend are defined in
-`docker-compose.yml`.
+This starts PostgreSQL with pgvector (host port `5436`), Redis, the API
+(`http://localhost:8000`) and the frontend (`http://localhost:3000`). The API
+container applies Alembic migrations and ingests the RAG knowledge base at
+startup. `data/` and `ml/models/` are mounted from the host, so run the data
+pipeline and model training first (steps 2–3 above).
 
 ## Dataset
 

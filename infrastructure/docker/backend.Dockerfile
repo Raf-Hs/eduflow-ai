@@ -12,12 +12,16 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements ./backend/requirements
-RUN pip install -r backend/requirements/dev.txt
+RUN pip install \
+    -r backend/requirements/base.txt \
+    -r backend/requirements/agents.txt \
+    -r backend/requirements/ml.txt
 
 COPY backend ./backend
 COPY ml ./ml
 COPY pipelines ./pipelines
 COPY scripts ./scripts
+COPY docs ./docs
 COPY pyproject.toml ./
 
 RUN useradd --create-home --uid 1000 eduflow \

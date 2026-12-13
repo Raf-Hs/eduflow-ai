@@ -402,7 +402,7 @@ def _log_mlflow(
             mlflow.log_artifact(str(EVAL_DIR / "metrics.json"))
             mlflow.log_artifact(str(MODEL_DIR / "dropout_risk_metadata.json"))
             mlflow.log_dict(metadata, "model_metadata.json")
-        print("[train] MLflow run logged to ./mlruns")
+        print("[train] MLflow run logged (tracking backend: mlflow.db)")
     except Exception as exc:  # pragma: no cover - environment dependent
         print(f"[train] MLflow logging skipped: {exc}")
 
